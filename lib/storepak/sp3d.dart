@@ -1,0 +1,3 @@
+class SP3DObject {
+
+}

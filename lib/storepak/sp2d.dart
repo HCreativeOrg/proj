@@ -1,0 +1,3 @@
+class SP2DObject {
+  
+}
