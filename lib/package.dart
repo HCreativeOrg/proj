@@ -1,4 +1,5 @@
 import 'package:package/storepak/asset.dart';
+import 'package:package/storepak/sp2d.dart';
 import 'package:package/util/change.dart';
 import 'dart:convert';
 
@@ -11,6 +12,7 @@ class AEProj {
   late VersionReference currentRevision;
   late List<VersionReference> revisions = <VersionReference>[];
   late List<Asset> assets = <Asset>[];
+  late List<SP2DObject> twoDTimelines = <SP2DObject>[];
   late List<(Enum?, ObjectModel)> changeTypes = <(Enum?, ObjectModel)>[];
   late Map<String, dynamic> attrs = <String, dynamic>{};
 
@@ -95,6 +97,19 @@ class AEProj {
     if (assets.isNotEmpty) {
       rootParts.add(
         'assets:${serializeValue(assets.map((a) => a.toJson()).toList())}',
+      );
+    }
+    if (changeTypes.isNotEmpty) {
+      rootParts.add(
+        'changeTypes:${serializeValue(changeTypes.map((e) => {
+              'type': e.$1.toString(),
+              'schema': e.$2.toJson(),
+            }).toList())}',
+      );
+    }
+    if (twoDTimelines.isNotEmpty) {
+      rootParts.add(
+        'twoDTimelines:${serializeValue(twoDTimelines.map((t) => t.toJson()).toList())}',
       );
     }
 
